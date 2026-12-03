@@ -25,8 +25,8 @@ CVEs and `uscan` watch-file warnings.
 - **`css/uscan.css`** owns all presentation, including light/dark themes,
   responsive tables, sorting affordances and print styles.
 - **`js/site.js`** is the only JavaScript needed by the report pages. It adds
-  sortable column headings and opens a collapsed feed when a deep link points
-  into it.
+  sortable column headings, live package counters on the feed links and opens a
+  collapsed feed when a deep link points into it.
 - **`icons/`** contains the 16px PNGs referenced by the generated rows.
 - **`tools/`** rebuilds the HTML shell around fresh report data.
 
@@ -72,6 +72,10 @@ inside the tables remains the responsibility of `uscan` and `search_vulns`.
   not required to read, search or print a page; sorting is an enhancement.
 - Sorting ignores the tickets and patchwork columns, treats versions
   numerically (`1.2.10` after `1.2.9`), and keeps empty cells at the bottom.
+- Feed links show a live count of packages matching the selected statuses. The
+  count defaults to **Not current**; the menu beside the feeds can add
+  indeterminable and no-watch-file packages. Selections are per visit and are
+  deliberately not stored.
 
 ## Local preview
 

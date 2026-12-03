@@ -1,8 +1,9 @@
 /* Progressive enhancements for the generated uscan pages.
  *
  * The document is complete and readable without JavaScript. This script only:
- *   1. turns table headings into buttons that sort their table, and
- *   2. opens a collapsed feed when a deep link points inside it.
+ *   1. turns table headings into buttons that sort their table,
+ *   2. adds live package counters to feed links, and
+ *   3. opens a collapsed feed when a deep link points inside it.
  */
 
 "use strict";
@@ -129,6 +130,111 @@
     }
   }
 
+  const COUNTER_TYPES = [
+    { value: "notCurrent", label: "not current" },
+    { value: "indeterminable", label: "indeterminable" },
+    { value: "noWatchFile", label: "no watch file" },
+  ];
+
+  function initFeedCounters() {
+    const menus = [...document.querySelectorAll(".nav-kebab")];
+    const links = [...document.querySelectorAll(".feed-nav a[href^='#']")];
+    if (!menus.length || !links.length) return;
+
+    for (const menu of menus) menu.hidden = false;
+
+    const rowsByLink = new Map();
+    for (const link of links) {
+      let id;
+      try {
+        id = decodeURIComponent(link.hash.slice(1));
+      } catch {
+        id = link.hash.slice(1);
+      }
+
+      const target = document.getElementById(id);
+      const feed = target && target.closest("details");
+      const table = feed && feed.querySelector("table");
+      rowsByLink.set(
+        link,
+        table && table.tBodies[0] ? [...table.tBodies[0].rows] : []
+      );
+    }
+
+    const inputs = [
+      ...document.querySelectorAll(".nav-kebab input[data-counter-type]"),
+    ];
+    const entries = new Map();
+
+    function describe(count, labels) {
+      const noun = count === 1 ? "package" : "packages";
+      return `${count} ${noun} matching ${labels.join(", ")}`;
+    }
+
+    function update() {
+      const types = inputs
+        .filter((input) => input.checked)
+        .map((input) => input.dataset.counterType);
+      const labels = COUNTER_TYPES.filter((type) =>
+        types.includes(type.value)
+      ).map((type) => type.label);
+
+      for (const link of links) {
+        let entry = entries.get(link);
+        if (!entry) {
+          const badge = document.createElement("span");
+          badge.className = "nav-count";
+          badge.setAttribute("aria-hidden", "true");
+
+          const description = document.createElement("span");
+          description.className = "visually-hidden nav-count__label";
+
+          link.append(badge, description);
+          entry = { badge, description };
+          entries.set(link, entry);
+        }
+
+        if (!types.length) {
+          entry.badge.hidden = true;
+          entry.badge.textContent = "";
+          entry.description.textContent = "";
+          continue;
+        }
+
+        const rows = rowsByLink.get(link) || [];
+        const count = rows.filter((row) =>
+          types.some((type) => row.classList.contains(type))
+        ).length;
+        const text = describe(count, labels);
+
+        entry.badge.hidden = false;
+        entry.badge.textContent = String(count);
+        entry.badge.classList.toggle("is-zero", count === 0);
+        entry.badge.title = text;
+        entry.description.textContent = text;
+      }
+    }
+
+    inputs.forEach((input) => input.addEventListener("change", update));
+    update();
+
+    for (const menu of menus) {
+      const details = menu.querySelector("details");
+      if (!details) continue;
+
+      document.addEventListener("click", (event) => {
+        if (details.open && !menu.contains(event.target)) details.open = false;
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || !details.open) return;
+        details.open = false;
+        const summary = details.querySelector("summary");
+        if (summary) summary.focus();
+      });
+    }
+  }
+
   function revealDeepLink() {
     let id;
     try {
@@ -148,6 +254,7 @@
 
   function init() {
     document.querySelectorAll("table[id$='Table']").forEach(enableSorting);
+    initFeedCounters();
     revealDeepLink();
     window.addEventListener("hashchange", revealDeepLink);
   }

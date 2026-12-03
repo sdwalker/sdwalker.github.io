@@ -173,6 +173,19 @@ def render_feed_nav(links: list[dict[str, str | None]]) -> str:
             '          <span class="nav-label">Feeds</span>',
             '          <ul class="nav-list">',
             *items,
+            '            <li class="nav-kebab" hidden>',
+            '              <details class="nav-kebab__details">',
+            '                <summary aria-label="Counter options" title="Counter options"><span aria-hidden="true">&#8942;</span></summary>',
+            '                <div class="nav-kebab__panel">',
+            "                  <fieldset>",
+            "                    <legend>Feed counters</legend>",
+            '                    <label><input type="checkbox" data-counter-type="notCurrent" checked> Not current</label>',
+            '                    <label><input type="checkbox" data-counter-type="indeterminable"> Indeterminable</label>',
+            '                    <label><input type="checkbox" data-counter-type="noWatchFile"> No watch file</label>',
+            "                  </fieldset>",
+            "                </div>",
+            "              </details>",
+            "            </li>",
             "          </ul>",
             "        </nav>",
         ]
@@ -501,7 +514,7 @@ def main(argv: list[str]) -> int:
     parser.add_argument(
         "--source",
         type=Path,
-        default=ROOT / "uscan",
+        default=ROOT,
         help="directory containing the generated report pages",
     )
     parser.add_argument(
@@ -521,8 +534,12 @@ def main(argv: list[str]) -> int:
     if not args.check:
         output_dir.mkdir(parents=True, exist_ok=True)
 
+    pages = sorted(args.source.glob("*.html"))
+    if not pages:
+        parser.error(f"no report pages found in {args.source}")
+
     changed = []
-    for path in sorted(args.source.glob("*.html")):
+    for path in pages:
         rendered = build_page(path, config)
         target = output_dir / path.name
         previous = target.read_text(encoding="utf-8") if target.exists() else None
