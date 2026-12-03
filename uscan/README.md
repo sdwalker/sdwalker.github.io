@@ -4,6 +4,23 @@ Static reports comparing package versions in OpenWrt and related trees with
 their upstream releases. Each row is enriched with maintenance status, known
 CVEs and `uscan` watch-file warnings.
 
+## Screenshots
+
+Feed counters default to **Not current** packages. The kebab menu beside the
+feeds can also add **Indeterminable** and **No watch file** packages.
+
+| Desktop, light | Desktop, dark |
+| --- | --- |
+| ![Report with feed counters in the light theme](screenshots/desktop-light.png) | ![Report with feed counters in the dark theme](screenshots/desktop-dark.png) |
+
+| Counter options | Compact feed list |
+| --- | --- |
+| ![Counter menu with all three statuses selected](screenshots/counter-menu-desktop.png) | ![Short feed list with the counter menu at the right](screenshots/short-feed-nav.png) |
+
+| Mobile, light | Mobile menu, dark |
+| --- | --- |
+| ![Mobile report layout in the light theme](screenshots/mobile-light.png) | ![Mobile counter menu in the dark theme](screenshots/mobile-menu-dark.png) |
+
 ## Structure
 
 ```
@@ -12,6 +29,7 @@ CVEs and `uscan` watch-file warnings.
 ├── css/uscan.css     Shared design system for every page
 ├── js/site.js        Shared progressive enhancements
 ├── icons/            Package, VCS and link icons
+├── screenshots/      README previews of the report layout
 ├── favicon.svg       Site icon
 └── tools/
     ├── build.py      Report shell generator
@@ -28,6 +46,7 @@ CVEs and `uscan` watch-file warnings.
   sortable column headings, live package counters on the feed links and opens a
   collapsed feed when a deep link points into it.
 - **`icons/`** contains the 16px PNGs referenced by the generated rows.
+- **`screenshots/`** holds the preview images used in this README.
 - **`tools/`** rebuilds the HTML shell around fresh report data.
 
 ## Regenerating the pages
