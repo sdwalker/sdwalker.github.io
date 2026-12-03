@@ -1,150 +1,127 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="en">
   <head>
-    <meta charset="UTF-8">
-    <title>OpenWrt (Barrier Breaker)/Upstream Versions</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#173433" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0c1211" media="(prefers-color-scheme: dark)">
+    <title>OpenWrt Barrier Breaker upstream versions &middot; uscan</title>
+    <meta name="description" content="Package versions in OpenWrt Barrier Breaker (BB) compared with their upstream releases, including maintenance status, known CVEs and uscan watch-file warnings.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/uscan.css">
-    <script src="js/gs_sortable.js"></script>
-    <script src="js/sort-bb.js"></script>
-    <!--[if IE 9]>-->
-    <script src="js/uscan.js"></script>
-    <!--<![endif]-->
-    <script>
-      (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-      (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-      m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-      })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-      ga('create', 'UA-50381349-1', 'auto');
-      ga('send', 'pageview');
-    </script>
+    <script src="js/site.js" defer></script>
   </head>
-  <body>
-    <header>
-      <nav>
-        <h3>Projects:
-          <a href="index.html">OpenWrt</a>
-          <a class="selected" href="index-bb.html">OpenWrt (<abbr title="Barrier Breaker">BB</abbr>)</a>
-          <a href="index-cc.html">OpenWrt (<abbr title="Chaos Calmer">CC</abbr>)</a>
-          <a href="ceropackages.html">Ceropackages</a>
-          <a href="qi-hardware.html">Qi Hardware</a>
-        </h3>
-      </nav>
-      <nav>
-        <h3>Feed(s):
-          <a href="#packageBoot">boot</a>
-          <!--[if IE 9]>-->
-          <a id="packageBootStatusChartLink" href="#packageBootStatusChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <a id="packageBootMaintainerChartLink" href="#packageBootMaintainerChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <!--<![endif]-->
-          <a href="#packageDevel">devel</a>
-          <!--[if IE 9]>-->
-          <a id="packageDevelStatusChartLink" href="#packageDevelStatusChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <a id="packageDevelMaintainerChartLink" href="#packageDevelMaintainerChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <!--<![endif]-->
-          <a href="#packageFirmware">firmware</a>
-          <!--[if IE 9]>-->
-          <a id="packageFirmwareStatusChartLink" href="#packageFirmwareStatusChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <a id="packageFirmwareMaintainerChartLink" href="#packageFirmwareMaintainerChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <!--<![endif]-->
-          <a href="#packageKernel">kernel</a>
-          <!--[if IE 9]>-->
-          <a id="packageKernelStatusChartLink" href="#packageKernelStatusChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <a id="packageKernelMaintainerChartLink" href="#packageKernelMaintainerChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <!--<![endif]-->
-          <a href="#packageKernelLantiq">lantiq</a>
-          <!--[if IE 9]>-->
-          <a id="packageKernelLantiqStatusChartLink" href="#packageKernelLantiqStatusChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <a id="packageKernelLantiqMaintainerChartLink" href="#packageKernelLantiqMaintainerChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <!--<![endif]-->
-          <a href="#packageLibs">libs</a>
-          <!--[if IE 9]>-->
-          <a id="packageLibsStatusChartLink" href="#packageLibsStatusChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <a id="packageLibsMaintainerChartLink" href="#packageLibsMaintainerChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <!--<![endif]-->
-          <a href="#packageNetworkConfig">config</a>
-          <!--[if IE 9]>-->
-          <a id="packageNetworkConfigStatusChartLink" href="#packageNetworkConfigStatusChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <a id="packageNetworkConfigMaintainerChartLink" href="#packageNetworkConfigMaintainerChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <!--<![endif]-->
-          <a href="#packageNetworkIpv6">ipv6</a>
-          <!--[if IE 9]>-->
-          <a id="packageNetworkIpv6StatusChartLink" href="#packageNetworkIpv6StatusChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <a id="packageNetworkIpv6MaintainerChartLink" href="#packageNetworkIpv6MaintainerChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <!--<![endif]-->
-          <a href="#packageNetworkServices">services</a>
-          <!--[if IE 9]>-->
-          <a id="packageNetworkServicesStatusChartLink" href="#packageNetworkServicesStatusChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <a id="packageNetworkServicesMaintainerChartLink" href="#packageNetworkServicesMaintainerChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <!--<![endif]-->
-          <a href="#packageNetworkUtils">utils</a>
-          <!--[if IE 9]>-->
-          <a id="packageNetworkUtilsStatusChartLink" href="#packageNetworkUtilsStatusChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <a id="packageNetworkUtilsMaintainerChartLink" href="#packageNetworkUtilsMaintainerChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <!--<![endif]-->
-          <a href="#packageSystem">system</a>
-          <!--[if IE 9]>-->
-          <a id="packageSystemStatusChartLink" href="#packageSystemStatusChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <a id="packageSystemMaintainerChartLink" href="#packageSystemMaintainerChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <!--<![endif]-->
-          <a href="#packageUtils">utils</a>
-          <!--[if IE 9]>-->
-          <a id="packageUtilsStatusChartLink" href="#packageUtilsStatusChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <a id="packageUtilsMaintainerChartLink" href="#packageUtilsMaintainerChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <!--<![endif]-->
-          <a href="#packageFeedsManagement">management</a>
-          <!--[if IE 9]>-->
-          <a id="packageFeedsManagementStatusChartLink" href="#packageFeedsManagementStatusChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <a id="packageFeedsManagementMaintainerChartLink" href="#packageFeedsManagementMaintainerChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <!--<![endif]-->
-          <a href="#packageFeedsOldpackages">oldpackages</a>
-          <!--[if IE 9]>-->
-          <a id="packageFeedsOldpackagesStatusChartLink" href="#packageFeedsOldpackagesStatusChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <a id="packageFeedsOldpackagesMaintainerChartLink" href="#packageFeedsOldpackagesMaintainerChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <!--<![endif]-->
-          <a href="#packageFeedsPackages">packages</a>
-          <!--[if IE 9]>-->
-          <a id="packageFeedsPackagesStatusChartLink" href="#packageFeedsPackagesStatusChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <a id="packageFeedsPackagesMaintainerChartLink" href="#packageFeedsPackagesMaintainerChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <!--<![endif]-->
-          <a href="#packageFeedsRouting">routing</a>
-          <!--[if IE 9]>-->
-          <a id="packageFeedsRoutingStatusChartLink" href="#packageFeedsRoutingStatusChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <a id="packageFeedsRoutingMaintainerChartLink" href="#packageFeedsRoutingMaintainerChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <!--<![endif]-->
-          <a href="#packageFeedsTelephony">telephony</a>
-          <!--[if IE 9]>-->
-          <a id="packageFeedsTelephonyStatusChartLink" href="#packageFeedsTelephonyStatusChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <a id="packageFeedsTelephonyMaintainerChartLink" href="#packageFeedsTelephonyMaintainerChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <!--<![endif]-->
-          <a href="#toolchain">toolchain</a>
-          <!--[if IE 9]>-->
-          <a id="toolchainStatusChartLink" href="#toolchainStatusChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <a id="toolchainMaintainerChartLink" href="#toolchainMaintainerChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a><img src="icons/exclamation.png" title="toolchain has no maintainers" width="16" height="16" alt="unmaintained">
-          <!--<![endif]-->
-          <a href="#tools">tools</a>
-          <!--[if IE 9]>-->
-          <a id="toolsStatusChartLink" href="#toolsStatusChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <a id="toolsMaintainerChartLink" href="#toolsMaintainerChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a><img src="icons/exclamation.png" title="tools has no maintainers" width="16" height="16" alt="unmaintained">
-          <!--<![endif]-->
-        </h3>
-      </nav>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <div class="site-header__top">
+          <a class="site-title" href="index.html">
+            <span class="site-title__mark" aria-hidden="true">u</span>
+            <span class="site-title__text">
+              <span class="site-title__name">uscan</span>
+              <span class="site-title__sub">upstream version tracker</span>
+            </span>
+          </a>
+          <nav class="project-nav" aria-label="Projects">
+            <span class="nav-label">Projects</span>
+            <ul class="nav-list">
+              <li><a href="index.html">OpenWrt</a></li>
+              <li><a href="index-25.12.html">25.12</a></li>
+              <li><a href="index-24.10.html">24.10</a></li>
+              <li>
+                <details class="nav-more">
+                  <summary>All versions</summary>
+                  <ul class="nav-more__panel">
+                    <li><a href="index-23.05.html">OpenWrt 23.05</a></li>
+                    <li><a href="index-22.03.html">OpenWrt 22.03</a></li>
+                    <li><a href="index-21.02.html">OpenWrt 21.02</a></li>
+                    <li><a href="index-19.07.html">OpenWrt 19.07</a></li>
+                    <li><a href="index-18.06.html">OpenWrt 18.06</a></li>
+                    <li><a href="index-17.01.html">LEDE 17.01</a></li>
+                    <li><a href="index-aa.html">OpenWrt Attitude Adjustment (AA)</a></li>
+                    <li><a href="index-bb.html" aria-current="page">OpenWrt Barrier Breaker (BB)</a></li>
+                    <li><a href="index-cc.html">OpenWrt Chaos Calmer (CC)</a></li>
+                    <li><a href="ceropackages.html">Cero packages</a></li>
+                    <li><a href="qi-hardware.html">Qi Hardware</a></li>
+                    <li><a href="openwrt.html">OpenWrt 2017 snapshot</a></li>
+                  </ul>
+                </details>
+              </li>
+            </ul>
+          </nav>
+        </div>
+        <nav class="feed-nav" aria-label="Package feeds">
+          <span class="nav-label">Feeds</span>
+          <ul class="nav-list">
+            <li><a href="#packageBoot">boot</a></li>
+            <li><a href="#packageDevel">devel</a></li>
+            <li><a href="#packageFirmware">firmware</a></li>
+            <li><a href="#packageKernel">kernel</a></li>
+            <li><a href="#packageKernelLantiq">lantiq</a></li>
+            <li><a href="#packageLibs">libs</a></li>
+            <li><a href="#packageNetworkConfig">config</a></li>
+            <li><a href="#packageNetworkIpv6">ipv6</a></li>
+            <li><a href="#packageNetworkServices">services</a></li>
+            <li><a href="#packageNetworkUtils">utils</a></li>
+            <li><a href="#packageSystem">system</a></li>
+            <li><a href="#packageUtils">utils</a></li>
+            <li><a href="#packageFeedsManagement">management</a></li>
+            <li><a href="#packageFeedsOldpackages">oldpackages</a></li>
+            <li><a href="#packageFeedsPackages">packages</a></li>
+            <li><a href="#packageFeedsRouting">routing</a></li>
+            <li><a href="#packageFeedsTelephony">telephony</a></li>
+            <li><a href="#toolchain" class="is-unmaintained" title="toolchain has no maintainers">toolchain<span class="flag" aria-hidden="true">!</span><span class="visually-hidden"> (toolchain has no maintainers)</span></a></li>
+            <li><a href="#tools" class="is-unmaintained" title="tools has no maintainers">tools<span class="flag" aria-hidden="true">!</span><span class="visually-hidden"> (tools has no maintainers)</span></a></li>
+            <li class="nav-kebab" hidden>
+              <details class="nav-kebab__details">
+                <summary aria-label="Counter options" title="Counter options"><span aria-hidden="true">&#8942;</span></summary>
+                <div class="nav-kebab__panel">
+                  <fieldset>
+                    <legend>Feed counters</legend>
+                    <label><input type="checkbox" data-counter-type="notCurrent" checked> Not current</label>
+                    <label><input type="checkbox" data-counter-type="indeterminable"> Indeterminable</label>
+                    <label><input type="checkbox" data-counter-type="noWatchFile"> No watch file</label>
+                  </fieldset>
+                </div>
+              </details>
+            </li>
+          </ul>
+        </nav>
+      </div>
     </header>
-    <details open>
+    <main id="main">
+      <div class="page-intro">
+        <h1>OpenWrt Barrier Breaker upstream versions</h1>
+        <p class="lede">Package versions in OpenWrt Barrier Breaker (BB) compared with their upstream releases, including maintenance status, known CVEs and uscan watch-file warnings.</p>
+        <ul class="legend" aria-label="Package status legend">
+          <li><span class="legend__symbol" data-status="current" aria-hidden="true">&#10003;</span> Current</li>
+          <li><span class="legend__symbol" data-status="not-current" aria-hidden="true">&#10007;</span> Not current</li>
+          <li><span class="legend__symbol" data-status="indeterminable" aria-hidden="true">?</span> Indeterminable</li>
+          <li><span class="legend__symbol" data-status="no-watch" aria-hidden="true">!</span> No watch file</li>
+          <li><span class="legend__symbol" data-status="variable" aria-hidden="true">=</span> Variable</li>
+          <li><span class="legend__symbol" data-status="not-applicable" aria-hidden="true">&ndash;</span> Not applicable</li>
+        </ul>
+      </div>
+      <!-- Package rows are generated by uscan/search_vulns. -->
+    <details class="feed" open>
       <summary id="packageBoot"><a href="https://dev.openwrt.org/browser/branches/barrier_breaker/package/boot">boot</a></summary>
-      <table id="packageBootTable">
+      <div class="table-wrap">
+        <table id="packageBootTable" aria-labelledby="packageBoot">
         <thead>
           <tr>
-            <th id="packageBootHeaderStatus" title="Status">S</th>
-            <th id="packageBootHeaderPackage">Package</th>
-            <th id="packageBootHeaderSubdirectories" title="Subdirectories">D</th>
-            <th id="packageBootHeaderVCS" title="(Distributed) version control system">V</th>
-            <th id="packageBootHeaderSection">Section</th>
-            <th id="packageBootHeaderDownstream">Downstream</th>
-            <th id="packageBootHeaderUptream">Upstream</th>
-            <th id="packageBootHeaderMaintainer">Maintainer</th>
-            <th id="packageBootHeaderTickets" title="Tickets">T</th>
-            <th id="packageBootHeaderPatchwork" title="Patchwork">P</th>
-            <th id="packageBootHeaderUscan">Uscan warnings</th>
+            <th scope="col" data-sort="status" id="packageBootHeaderStatus" title="Status">S</th>
+            <th scope="col" id="packageBootHeaderPackage">Package</th>
+            <th scope="col" id="packageBootHeaderSubdirectories" title="Subdirectories">D</th>
+            <th scope="col" id="packageBootHeaderVCS" title="(Distributed) version control system">V</th>
+            <th scope="col" id="packageBootHeaderSection">Section</th>
+            <th scope="col" id="packageBootHeaderDownstream">Downstream</th>
+            <th scope="col" id="packageBootHeaderUpstream">Upstream</th>
+            <th scope="col" id="packageBootHeaderMaintainer">Maintainer</th>
+            <th scope="col" data-sort="none" id="packageBootHeaderTickets" title="Tickets">T</th>
+            <th scope="col" data-sort="none" id="packageBootHeaderPatchwork" title="Patchwork">P</th>
+            <th scope="col" id="packageBootHeaderUscan">Uscan warnings</th>
           </tr>
         </thead>
         <tbody>
@@ -385,22 +362,24 @@
           </tr>
         </tbody>
       </table>
+      </div>
     </details>
-    <details open>
+    <details class="feed" open>
       <summary id="packageDevel"><a href="https://dev.openwrt.org/browser/branches/barrier_breaker/package/devel">devel</a></summary>
-      <table id="packageDevelTable">
+      <div class="table-wrap">
+        <table id="packageDevelTable" aria-labelledby="packageDevel">
         <thead>
           <tr>
-            <th id="packageDevelHeaderStatus" title="Status">S</th>
-            <th id="packageDevelHeaderPackage">Package</th>
-            <th id="packageDevelHeaderSubdirectories" title="Subdirectories">D</th>
-            <th id="packageDevelHeaderVCS" title="(Distributed) version control system">V</th>
-            <th id="packageDevelHeaderSection">Section</th>
-            <th id="packageDevelHeaderDownstream">Downstream</th>
-            <th id="packageDevelHeaderUptream">Upstream</th>
-            <th id="packageDevelHeaderMaintainer">Maintainer</th>
-            <th id="packageDevelHeaderTickets" title="Tickets">T</th>
-            <th id="packageDevelHeaderPatchwork" title="Patchwork">P</th>
+            <th scope="col" data-sort="status" id="packageDevelHeaderStatus" title="Status">S</th>
+            <th scope="col" id="packageDevelHeaderPackage">Package</th>
+            <th scope="col" id="packageDevelHeaderSubdirectories" title="Subdirectories">D</th>
+            <th scope="col" id="packageDevelHeaderVCS" title="(Distributed) version control system">V</th>
+            <th scope="col" id="packageDevelHeaderSection">Section</th>
+            <th scope="col" id="packageDevelHeaderDownstream">Downstream</th>
+            <th scope="col" id="packageDevelHeaderUpstream">Upstream</th>
+            <th scope="col" id="packageDevelHeaderMaintainer">Maintainer</th>
+            <th scope="col" data-sort="none" id="packageDevelHeaderTickets" title="Tickets">T</th>
+            <th scope="col" data-sort="none" id="packageDevelHeaderPatchwork" title="Patchwork">P</th>
           </tr>
         </thead>
         <tbody>
@@ -478,22 +457,24 @@
           </tr>
         </tbody>
       </table>
+      </div>
     </details>
-    <details open>
+    <details class="feed" open>
       <summary id="packageFirmware"><a href="https://dev.openwrt.org/browser/branches/barrier_breaker/package/firmware">firmware</a></summary>
-      <table id="packageFirmwareTable">
+      <div class="table-wrap">
+        <table id="packageFirmwareTable" aria-labelledby="packageFirmware">
         <thead>
           <tr>
-            <th id="packageFirmwareHeaderStatus" title="Status">S</th>
-            <th id="packageFirmwareHeaderPackage">Package</th>
-            <th id="packageFirmwareHeaderSubdirectories" title="Subdirectories">D</th>
-            <th id="packageFirmwareHeaderVCS" title="(Distributed) version control system">V</th>
-            <th id="packageFirmwareHeaderSection">Section</th>
-            <th id="packageFirmwareHeaderDownstream">Downstream</th>
-            <th id="packageFirmwareHeaderUptream">Upstream</th>
-            <th id="packageFirmwareHeaderMaintainer">Maintainer</th>
-            <th id="packageFirmwareHeaderTickets" title="Tickets">T</th>
-            <th id="packageFirmwareHeaderPatchwork" title="Patchwork">P</th>
+            <th scope="col" data-sort="status" id="packageFirmwareHeaderStatus" title="Status">S</th>
+            <th scope="col" id="packageFirmwareHeaderPackage">Package</th>
+            <th scope="col" id="packageFirmwareHeaderSubdirectories" title="Subdirectories">D</th>
+            <th scope="col" id="packageFirmwareHeaderVCS" title="(Distributed) version control system">V</th>
+            <th scope="col" id="packageFirmwareHeaderSection">Section</th>
+            <th scope="col" id="packageFirmwareHeaderDownstream">Downstream</th>
+            <th scope="col" id="packageFirmwareHeaderUpstream">Upstream</th>
+            <th scope="col" id="packageFirmwareHeaderMaintainer">Maintainer</th>
+            <th scope="col" data-sort="none" id="packageFirmwareHeaderTickets" title="Tickets">T</th>
+            <th scope="col" data-sort="none" id="packageFirmwareHeaderPatchwork" title="Patchwork">P</th>
           </tr>
         </thead>
         <tbody>
@@ -547,23 +528,25 @@
           </tr>
         </tbody>
       </table>
+      </div>
     </details>
-    <details open>
+    <details class="feed" open>
       <summary id="packageKernel"><a href="https://dev.openwrt.org/browser/branches/barrier_breaker/package/kernel">kernel</a></summary>
-      <table id="packageKernelTable">
+      <div class="table-wrap">
+        <table id="packageKernelTable" aria-labelledby="packageKernel">
         <thead>
           <tr>
-            <th id="packageKernelHeaderStatus" title="Status">S</th>
-            <th id="packageKernelHeaderPackage">Package</th>
-            <th id="packageKernelHeaderSubdirectories" title="Subdirectories">D</th>
-            <th id="packageKernelHeaderVCS" title="(Distributed) version control system">V</th>
-            <th id="packageKernelHeaderSection">Section</th>
-            <th id="packageKernelHeaderDownstream">Downstream</th>
-            <th id="packageKernelHeaderUptream">Upstream</th>
-            <th id="packageKernelHeaderMaintainer">Maintainer</th>
-            <th id="packageKernelHeaderTickets" title="Tickets">T</th>
-            <th id="packageKernelHeaderPatchwork" title="Patchwork">P</th>
-            <th id="packageKernelHeaderUscan">Uscan warnings</th>
+            <th scope="col" data-sort="status" id="packageKernelHeaderStatus" title="Status">S</th>
+            <th scope="col" id="packageKernelHeaderPackage">Package</th>
+            <th scope="col" id="packageKernelHeaderSubdirectories" title="Subdirectories">D</th>
+            <th scope="col" id="packageKernelHeaderVCS" title="(Distributed) version control system">V</th>
+            <th scope="col" id="packageKernelHeaderSection">Section</th>
+            <th scope="col" id="packageKernelHeaderDownstream">Downstream</th>
+            <th scope="col" id="packageKernelHeaderUpstream">Upstream</th>
+            <th scope="col" id="packageKernelHeaderMaintainer">Maintainer</th>
+            <th scope="col" data-sort="none" id="packageKernelHeaderTickets" title="Tickets">T</th>
+            <th scope="col" data-sort="none" id="packageKernelHeaderPatchwork" title="Patchwork">P</th>
+            <th scope="col" id="packageKernelHeaderUscan">Uscan warnings</th>
           </tr>
         </thead>
         <tbody>
@@ -1103,22 +1086,24 @@
           </tr>
         </tbody>
       </table>
+      </div>
     </details>
-    <details open>
+    <details class="feed" open>
       <summary id="packageKernelLantiq"><a href="https://dev.openwrt.org/browser/branches/barrier_breaker/package/kernel/lantiq">lantiq</a></summary>
-      <table id="packageKernelLantiqTable">
+      <div class="table-wrap">
+        <table id="packageKernelLantiqTable" aria-labelledby="packageKernelLantiq">
         <thead>
           <tr>
-            <th id="packageKernelLantiqHeaderStatus" title="Status">S</th>
-            <th id="packageKernelLantiqHeaderPackage">Package</th>
-            <th id="packageKernelLantiqHeaderSubdirectories" title="Subdirectories">D</th>
-            <th id="packageKernelLantiqHeaderSection">Section</th>
-            <th id="packageKernelLantiqHeaderDownstream">Downstream</th>
-            <th id="packageKernelLantiqHeaderUptream">Upstream</th>
-            <th id="packageKernelLantiqHeaderMaintainer">Maintainer</th>
-            <th id="packageKernelLantiqHeaderTickets" title="Tickets">T</th>
-            <th id="packageKernelLantiqHeaderPatchwork" title="Patchwork">P</th>
-            <th id="packageKernelLantiqHeaderUscan">Uscan warnings</th>
+            <th scope="col" data-sort="status" id="packageKernelLantiqHeaderStatus" title="Status">S</th>
+            <th scope="col" id="packageKernelLantiqHeaderPackage">Package</th>
+            <th scope="col" id="packageKernelLantiqHeaderSubdirectories" title="Subdirectories">D</th>
+            <th scope="col" id="packageKernelLantiqHeaderSection">Section</th>
+            <th scope="col" id="packageKernelLantiqHeaderDownstream">Downstream</th>
+            <th scope="col" id="packageKernelLantiqHeaderUpstream">Upstream</th>
+            <th scope="col" id="packageKernelLantiqHeaderMaintainer">Maintainer</th>
+            <th scope="col" data-sort="none" id="packageKernelLantiqHeaderTickets" title="Tickets">T</th>
+            <th scope="col" data-sort="none" id="packageKernelLantiqHeaderPatchwork" title="Patchwork">P</th>
+            <th scope="col" id="packageKernelLantiqHeaderUscan">Uscan warnings</th>
           </tr>
         </thead>
         <tbody>
@@ -1311,23 +1296,25 @@
           </tr>
         </tbody>
       </table>
+      </div>
     </details>
-    <details open>
+    <details class="feed" open>
       <summary id="packageLibs"><a href="https://dev.openwrt.org/browser/branches/barrier_breaker/package/libs">libs</a></summary>
-      <table id="packageLibsTable">
+      <div class="table-wrap">
+        <table id="packageLibsTable" aria-labelledby="packageLibs">
         <thead>
           <tr>
-            <th id="packageLibsHeaderStatus" title="Status">S</th>
-            <th id="packageLibsHeaderPackage">Package</th>
-            <th id="packageLibsHeaderSubdirectories" title="Subdirectories">D</th>
-            <th id="packageLibsHeaderVCS" title="(Distributed) version control system">V</th>
-            <th id="packageLibsHeaderSection">Section</th>
-            <th id="packageLibsHeaderDownstream">Downstream</th>
-            <th id="packageLibsHeaderUptream">Upstream</th>
-            <th id="packageLibsHeaderMaintainer">Maintainer</th>
-            <th id="packageLibsHeaderTickets" title="Tickets">T</th>
-            <th id="packageLibsHeaderPatchwork" title="Patchwork">P</th>
-            <th id="packageLibsHeaderUscan">Uscan warnings</th>
+            <th scope="col" data-sort="status" id="packageLibsHeaderStatus" title="Status">S</th>
+            <th scope="col" id="packageLibsHeaderPackage">Package</th>
+            <th scope="col" id="packageLibsHeaderSubdirectories" title="Subdirectories">D</th>
+            <th scope="col" id="packageLibsHeaderVCS" title="(Distributed) version control system">V</th>
+            <th scope="col" id="packageLibsHeaderSection">Section</th>
+            <th scope="col" id="packageLibsHeaderDownstream">Downstream</th>
+            <th scope="col" id="packageLibsHeaderUpstream">Upstream</th>
+            <th scope="col" id="packageLibsHeaderMaintainer">Maintainer</th>
+            <th scope="col" data-sort="none" id="packageLibsHeaderTickets" title="Tickets">T</th>
+            <th scope="col" data-sort="none" id="packageLibsHeaderPatchwork" title="Patchwork">P</th>
+            <th scope="col" id="packageLibsHeaderUscan">Uscan warnings</th>
           </tr>
         </thead>
         <tbody>
@@ -1802,23 +1789,25 @@
           </tr>
         </tbody>
       </table>
+      </div>
     </details>
-    <details open>
+    <details class="feed" open>
       <summary id="packageNetworkConfig"><a href="https://dev.openwrt.org/browser/branches/barrier_breaker/package/network/config">config</a></summary>
-      <table id="packageNetworkConfigTable">
+      <div class="table-wrap">
+        <table id="packageNetworkConfigTable" aria-labelledby="packageNetworkConfig">
         <thead>
           <tr>
-            <th id="packageNetworkConfigHeaderStatus" title="Status">S</th>
-            <th id="packageNetworkConfigHeaderPackage">Package</th>
-            <th id="packageNetworkConfigHeaderSubdirectories" title="Subdirectories">D</th>
-            <th id="packageNetworkConfigHeaderVCS" title="(Distributed) version control system">V</th>
-            <th id="packageNetworkConfigHeaderSection">Section</th>
-            <th id="packageNetworkConfigHeaderDownstream">Downstream</th>
-            <th id="packageNetworkConfigHeaderUptream">Upstream</th>
-            <th id="packageNetworkConfigHeaderMaintainer">Maintainer</th>
-            <th id="packageNetworkConfigHeaderTickets" title="Tickets">T</th>
-            <th id="packageNetworkConfigHeaderPatchwork" title="Patchwork">P</th>
-            <th id="packageNetworkConfigHeaderUscan">Uscan warnings</th>
+            <th scope="col" data-sort="status" id="packageNetworkConfigHeaderStatus" title="Status">S</th>
+            <th scope="col" id="packageNetworkConfigHeaderPackage">Package</th>
+            <th scope="col" id="packageNetworkConfigHeaderSubdirectories" title="Subdirectories">D</th>
+            <th scope="col" id="packageNetworkConfigHeaderVCS" title="(Distributed) version control system">V</th>
+            <th scope="col" id="packageNetworkConfigHeaderSection">Section</th>
+            <th scope="col" id="packageNetworkConfigHeaderDownstream">Downstream</th>
+            <th scope="col" id="packageNetworkConfigHeaderUpstream">Upstream</th>
+            <th scope="col" id="packageNetworkConfigHeaderMaintainer">Maintainer</th>
+            <th scope="col" data-sort="none" id="packageNetworkConfigHeaderTickets" title="Tickets">T</th>
+            <th scope="col" data-sort="none" id="packageNetworkConfigHeaderPatchwork" title="Patchwork">P</th>
+            <th scope="col" id="packageNetworkConfigHeaderUscan">Uscan warnings</th>
           </tr>
         </thead>
         <tbody>
@@ -1930,23 +1919,25 @@
           </tr>
         </tbody>
       </table>
+      </div>
     </details>
-    <details open>
+    <details class="feed" open>
       <summary id="packageNetworkIpv6"><a href="https://dev.openwrt.org/browser/branches/barrier_breaker/package/network/ipv6">ipv6</a></summary>
-      <table id="packageNetworkIpv6Table">
+      <div class="table-wrap">
+        <table id="packageNetworkIpv6Table" aria-labelledby="packageNetworkIpv6">
         <thead>
           <tr>
-            <th id="packageNetworkIpv6HeaderStatus" title="Status">S</th>
-            <th id="packageNetworkIpv6HeaderPackage">Package</th>
-            <th id="packageNetworkIpv6HeaderSubdirectories" title="Subdirectories">D</th>
-            <th id="packageNetworkIpv6HeaderVCS" title="(Distributed) version control system">V</th>
-            <th id="packageNetworkIpv6HeaderSection">Section</th>
-            <th id="packageNetworkIpv6HeaderDownstream">Downstream</th>
-            <th id="packageNetworkIpv6HeaderUptream">Upstream</th>
-            <th id="packageNetworkIpv6HeaderMaintainer">Maintainer</th>
-            <th id="packageNetworkIpv6HeaderTickets" title="Tickets">T</th>
-            <th id="packageNetworkIpv6HeaderPatchwork" title="Patchwork">P</th>
-            <th id="packageNetworkIpv6HeaderUscan">Uscan warnings</th>
+            <th scope="col" data-sort="status" id="packageNetworkIpv6HeaderStatus" title="Status">S</th>
+            <th scope="col" id="packageNetworkIpv6HeaderPackage">Package</th>
+            <th scope="col" id="packageNetworkIpv6HeaderSubdirectories" title="Subdirectories">D</th>
+            <th scope="col" id="packageNetworkIpv6HeaderVCS" title="(Distributed) version control system">V</th>
+            <th scope="col" id="packageNetworkIpv6HeaderSection">Section</th>
+            <th scope="col" id="packageNetworkIpv6HeaderDownstream">Downstream</th>
+            <th scope="col" id="packageNetworkIpv6HeaderUpstream">Upstream</th>
+            <th scope="col" id="packageNetworkIpv6HeaderMaintainer">Maintainer</th>
+            <th scope="col" data-sort="none" id="packageNetworkIpv6HeaderTickets" title="Tickets">T</th>
+            <th scope="col" data-sort="none" id="packageNetworkIpv6HeaderPatchwork" title="Patchwork">P</th>
+            <th scope="col" id="packageNetworkIpv6HeaderUscan">Uscan warnings</th>
           </tr>
         </thead>
         <tbody>
@@ -2044,23 +2035,25 @@
           </tr>
         </tbody>
       </table>
+      </div>
     </details>
-    <details open>
+    <details class="feed" open>
       <summary id="packageNetworkServices"><a href="https://dev.openwrt.org/browser/branches/barrier_breaker/package/network/services">services</a></summary>
-      <table id="packageNetworkServicesTable">
+      <div class="table-wrap">
+        <table id="packageNetworkServicesTable" aria-labelledby="packageNetworkServices">
         <thead>
           <tr>
-            <th id="packageNetworkServicesHeaderStatus" title="Status">S</th>
-            <th id="packageNetworkServicesHeaderPackage">Package</th>
-            <th id="packageNetworkServicesHeaderSubdirectories" title="Subdirectories">D</th>
-            <th id="packageNetworkServicesHeaderVCS" title="(Distributed) version control system">V</th>
-            <th id="packageNetworkServicesHeaderSection">Section</th>
-            <th id="packageNetworkServicesHeaderDownstream">Downstream</th>
-            <th id="packageNetworkServicesHeaderUptream">Upstream</th>
-            <th id="packageNetworkServicesHeaderMaintainer">Maintainer</th>
-            <th id="packageNetworkServicesHeaderTickets" title="Tickets">T</th>
-            <th id="packageNetworkServicesHeaderPatchwork" title="Patchwork">P</th>
-            <th id="packageNetworkServicesHeaderCVE"><abbr title="Common Vulnerabilities and Exposures">CVE</abbr></th>
+            <th scope="col" data-sort="status" id="packageNetworkServicesHeaderStatus" title="Status">S</th>
+            <th scope="col" id="packageNetworkServicesHeaderPackage">Package</th>
+            <th scope="col" id="packageNetworkServicesHeaderSubdirectories" title="Subdirectories">D</th>
+            <th scope="col" id="packageNetworkServicesHeaderVCS" title="(Distributed) version control system">V</th>
+            <th scope="col" id="packageNetworkServicesHeaderSection">Section</th>
+            <th scope="col" id="packageNetworkServicesHeaderDownstream">Downstream</th>
+            <th scope="col" id="packageNetworkServicesHeaderUpstream">Upstream</th>
+            <th scope="col" id="packageNetworkServicesHeaderMaintainer">Maintainer</th>
+            <th scope="col" data-sort="none" id="packageNetworkServicesHeaderTickets" title="Tickets">T</th>
+            <th scope="col" data-sort="none" id="packageNetworkServicesHeaderPatchwork" title="Patchwork">P</th>
+            <th scope="col" id="packageNetworkServicesHeaderCVE"><abbr title="Common Vulnerabilities and Exposures">CVE</abbr></th>
           </tr>
         </thead>
         <tbody>
@@ -2274,23 +2267,25 @@
           </tr>
         </tbody>
       </table>
+      </div>
     </details>
-    <details open>
+    <details class="feed" open>
       <summary id="packageNetworkUtils"><a href="https://dev.openwrt.org/browser/branches/barrier_breaker/package/network/utils">utils</a></summary>
-      <table id="packageNetworkUtilsTable">
+      <div class="table-wrap">
+        <table id="packageNetworkUtilsTable" aria-labelledby="packageNetworkUtils">
         <thead>
           <tr>
-            <th id="packageNetworkUtilsHeaderStatus" title="Status">S</th>
-            <th id="packageNetworkUtilsHeaderPackage">Package</th>
-            <th id="packageNetworkUtilsHeaderSubdirectories" title="Subdirectories">D</th>
-            <th id="packageNetworkUtilsHeaderVCS" title="(Distributed) version control system">V</th>
-            <th id="packageNetworkUtilsHeaderSection">Section</th>
-            <th id="packageNetworkUtilsHeaderDownstream">Downstream</th>
-            <th id="packageNetworkUtilsHeaderUptream">Upstream</th>
-            <th id="packageNetworkUtilsHeaderMaintainer">Maintainer</th>
-            <th id="packageNetworkUtilsHeaderTickets" title="Tickets">T</th>
-            <th id="packageNetworkUtilsHeaderPatchwork" title="Patchwork">P</th>
-            <th id="packageNetworkUtilsHeaderCVE"><abbr title="Common Vulnerabilities and Exposures">CVE</abbr></th>
+            <th scope="col" data-sort="status" id="packageNetworkUtilsHeaderStatus" title="Status">S</th>
+            <th scope="col" id="packageNetworkUtilsHeaderPackage">Package</th>
+            <th scope="col" id="packageNetworkUtilsHeaderSubdirectories" title="Subdirectories">D</th>
+            <th scope="col" id="packageNetworkUtilsHeaderVCS" title="(Distributed) version control system">V</th>
+            <th scope="col" id="packageNetworkUtilsHeaderSection">Section</th>
+            <th scope="col" id="packageNetworkUtilsHeaderDownstream">Downstream</th>
+            <th scope="col" id="packageNetworkUtilsHeaderUpstream">Upstream</th>
+            <th scope="col" id="packageNetworkUtilsHeaderMaintainer">Maintainer</th>
+            <th scope="col" data-sort="none" id="packageNetworkUtilsHeaderTickets" title="Tickets">T</th>
+            <th scope="col" data-sort="none" id="packageNetworkUtilsHeaderPatchwork" title="Patchwork">P</th>
+            <th scope="col" id="packageNetworkUtilsHeaderCVE"><abbr title="Common Vulnerabilities and Exposures">CVE</abbr></th>
           </tr>
         </thead>
         <tbody>
@@ -2621,22 +2616,24 @@
           </tr>
         </tbody>
       </table>
+      </div>
     </details>
-    <details open>
+    <details class="feed" open>
       <summary id="packageSystem"><a href="https://dev.openwrt.org/browser/branches/barrier_breaker/package/system">system</a></summary>
-      <table id="packageSystemTable">
+      <div class="table-wrap">
+        <table id="packageSystemTable" aria-labelledby="packageSystem">
         <thead>
           <tr>
-            <th id="packageSystemHeaderStatus" title="Status">S</th>
-            <th id="packageSystemHeaderPackage">Package</th>
-            <th id="packageSystemHeaderSubdirectories" title="Subdirectories">D</th>
-            <th id="packageSystemHeaderVCS" title="(Distributed) version control system">V</th>
-            <th id="packageSystemHeaderSection">Section</th>
-            <th id="packageSystemHeaderDownstream">Downstream</th>
-            <th id="packageSystemHeaderUptream">Upstream</th>
-            <th id="packageSystemHeaderMaintainer">Maintainer</th>
-            <th id="packageSystemHeaderTickets" title="Tickets">T</th>
-            <th id="packageSystemHeaderPatchwork" title="Patchwork">P</th>
+            <th scope="col" data-sort="status" id="packageSystemHeaderStatus" title="Status">S</th>
+            <th scope="col" id="packageSystemHeaderPackage">Package</th>
+            <th scope="col" id="packageSystemHeaderSubdirectories" title="Subdirectories">D</th>
+            <th scope="col" id="packageSystemHeaderVCS" title="(Distributed) version control system">V</th>
+            <th scope="col" id="packageSystemHeaderSection">Section</th>
+            <th scope="col" id="packageSystemHeaderDownstream">Downstream</th>
+            <th scope="col" id="packageSystemHeaderUpstream">Upstream</th>
+            <th scope="col" id="packageSystemHeaderMaintainer">Maintainer</th>
+            <th scope="col" data-sort="none" id="packageSystemHeaderTickets" title="Tickets">T</th>
+            <th scope="col" data-sort="none" id="packageSystemHeaderPatchwork" title="Patchwork">P</th>
           </tr>
         </thead>
         <tbody>
@@ -2786,23 +2783,25 @@
           </tr>
         </tbody>
       </table>
+      </div>
     </details>
-    <details open>
+    <details class="feed" open>
       <summary id="packageUtils"><a href="https://dev.openwrt.org/browser/branches/barrier_breaker/package/utils">utils</a></summary>
-      <table id="packageUtilsTable">
+      <div class="table-wrap">
+        <table id="packageUtilsTable" aria-labelledby="packageUtils">
         <thead>
           <tr>
-            <th id="packageUtilsHeaderStatus" title="Status">S</th>
-            <th id="packageUtilsHeaderPackage">Package</th>
-            <th id="packageUtilsHeaderSubdirectories" title="Subdirectories">D</th>
-            <th id="packageUtilsHeaderVCS" title="(Distributed) version control system">V</th>
-            <th id="packageUtilsHeaderSection">Section</th>
-            <th id="packageUtilsHeaderDownstream">Downstream</th>
-            <th id="packageUtilsHeaderUptream">Upstream</th>
-            <th id="packageUtilsHeaderMaintainer">Maintainer</th>
-            <th id="packageUtilsHeaderTickets" title="Tickets">T</th>
-            <th id="packageUtilsHeaderPatchwork" title="Patchwork">P</th>
-            <th id="packageUtilsHeaderUscan">Uscan warnings</th>
+            <th scope="col" data-sort="status" id="packageUtilsHeaderStatus" title="Status">S</th>
+            <th scope="col" id="packageUtilsHeaderPackage">Package</th>
+            <th scope="col" id="packageUtilsHeaderSubdirectories" title="Subdirectories">D</th>
+            <th scope="col" id="packageUtilsHeaderVCS" title="(Distributed) version control system">V</th>
+            <th scope="col" id="packageUtilsHeaderSection">Section</th>
+            <th scope="col" id="packageUtilsHeaderDownstream">Downstream</th>
+            <th scope="col" id="packageUtilsHeaderUpstream">Upstream</th>
+            <th scope="col" id="packageUtilsHeaderMaintainer">Maintainer</th>
+            <th scope="col" data-sort="none" id="packageUtilsHeaderTickets" title="Tickets">T</th>
+            <th scope="col" data-sort="none" id="packageUtilsHeaderPatchwork" title="Patchwork">P</th>
+            <th scope="col" id="packageUtilsHeaderUscan">Uscan warnings</th>
           </tr>
         </thead>
         <tbody>
@@ -3121,22 +3120,24 @@
           </tr>
         </tbody>
       </table>
+      </div>
     </details>
-    <details open>
+    <details class="feed" open>
       <summary id="packageFeedsManagement"><a href="https://github.com/openwrt-management/packages/tree/for-14.07">management</a></summary>
-      <table id="packageFeedsManagementTable">
+      <div class="table-wrap">
+        <table id="packageFeedsManagementTable" aria-labelledby="packageFeedsManagement">
         <thead>
           <tr>
-            <th id="packageFeedsManagementHeaderStatus" title="Status">S</th>
-            <th id="packageFeedsManagementHeaderPackage">Package</th>
-            <th id="packageFeedsManagementHeaderSubdirectories" title="Subdirectories">D</th>
-            <th id="packageFeedsManagementHeaderVCS" title="(Distributed) version control system">V</th>
-            <th id="packageFeedsManagementHeaderSection">Section</th>
-            <th id="packageFeedsManagementHeaderDownstream">Downstream</th>
-            <th id="packageFeedsManagementHeaderUptream">Upstream</th>
-            <th id="packageFeedsManagementHeaderMaintainer">Maintainer</th>
-            <th id="packageFeedsManagementHeaderTickets" title="Tickets">T</th>
-            <th id="packageFeedsManagementHeaderPatchwork" title="Patchwork">P</th>
+            <th scope="col" data-sort="status" id="packageFeedsManagementHeaderStatus" title="Status">S</th>
+            <th scope="col" id="packageFeedsManagementHeaderPackage">Package</th>
+            <th scope="col" id="packageFeedsManagementHeaderSubdirectories" title="Subdirectories">D</th>
+            <th scope="col" id="packageFeedsManagementHeaderVCS" title="(Distributed) version control system">V</th>
+            <th scope="col" id="packageFeedsManagementHeaderSection">Section</th>
+            <th scope="col" id="packageFeedsManagementHeaderDownstream">Downstream</th>
+            <th scope="col" id="packageFeedsManagementHeaderUpstream">Upstream</th>
+            <th scope="col" id="packageFeedsManagementHeaderMaintainer">Maintainer</th>
+            <th scope="col" data-sort="none" id="packageFeedsManagementHeaderTickets" title="Tickets">T</th>
+            <th scope="col" data-sort="none" id="packageFeedsManagementHeaderPatchwork" title="Patchwork">P</th>
           </tr>
         </thead>
         <tbody>
@@ -3250,24 +3251,26 @@
           </tr>
         </tbody>
       </table>
+      </div>
     </details>
-    <details open>
+    <details class="feed" open>
       <summary id="packageFeedsOldpackages"><a href="http://git.openwrt.org/?p=14.07/packages.git">oldpackages</a></summary>
-      <table id="packageFeedsOldpackagesTable">
+      <div class="table-wrap">
+        <table id="packageFeedsOldpackagesTable" aria-labelledby="packageFeedsOldpackages">
         <thead>
           <tr>
-            <th id="packageFeedsOldpackagesHeaderStatus" title="Status">S</th>
-            <th id="packageFeedsOldpackagesHeaderPackage">Package</th>
-            <th id="packageFeedsOldpackagesHeaderSubdirectories" title="Subdirectories">D</th>
-            <th id="packageFeedsOldpackagesHeaderVCS" title="(Distributed) version control system">V</th>
-            <th id="packageFeedsOldpackagesHeaderSection">Section</th>
-            <th id="packageFeedsOldpackagesHeaderDownstream">Downstream</th>
-            <th id="packageFeedsOldpackagesHeaderUptream">Upstream</th>
-            <th id="packageFeedsOldpackagesHeaderMaintainer">Maintainer</th>
-            <th id="packageFeedsOldpackagesHeaderTickets" title="Tickets">T</th>
-            <th id="packageFeedsOldpackagesHeaderPatchwork" title="Patchwork">P</th>
-            <th id="packageFeedsOldpackagesHeaderCVE"><abbr title="Common Vulnerabilities and Exposures">CVE</abbr></th>
-            <th id="packageFeedsOldpackagesHeaderUscan">Uscan warnings</th>
+            <th scope="col" data-sort="status" id="packageFeedsOldpackagesHeaderStatus" title="Status">S</th>
+            <th scope="col" id="packageFeedsOldpackagesHeaderPackage">Package</th>
+            <th scope="col" id="packageFeedsOldpackagesHeaderSubdirectories" title="Subdirectories">D</th>
+            <th scope="col" id="packageFeedsOldpackagesHeaderVCS" title="(Distributed) version control system">V</th>
+            <th scope="col" id="packageFeedsOldpackagesHeaderSection">Section</th>
+            <th scope="col" id="packageFeedsOldpackagesHeaderDownstream">Downstream</th>
+            <th scope="col" id="packageFeedsOldpackagesHeaderUpstream">Upstream</th>
+            <th scope="col" id="packageFeedsOldpackagesHeaderMaintainer">Maintainer</th>
+            <th scope="col" data-sort="none" id="packageFeedsOldpackagesHeaderTickets" title="Tickets">T</th>
+            <th scope="col" data-sort="none" id="packageFeedsOldpackagesHeaderPatchwork" title="Patchwork">P</th>
+            <th scope="col" id="packageFeedsOldpackagesHeaderCVE"><abbr title="Common Vulnerabilities and Exposures">CVE</abbr></th>
+            <th scope="col" id="packageFeedsOldpackagesHeaderUscan">Uscan warnings</th>
           </tr>
         </thead>
         <tbody>
@@ -13910,24 +13913,26 @@ gitorious.org[1: 109.107.38.78]: errno=No route to host</td>
           </tr>
         </tbody>
       </table>
+      </div>
     </details>
-    <details open>
+    <details class="feed" open>
       <summary id="packageFeedsPackages"><a href="https://github.com/openwrt/packages/tree/for-14.07">packages</a></summary>
-      <table id="packageFeedsPackagesTable">
+      <div class="table-wrap">
+        <table id="packageFeedsPackagesTable" aria-labelledby="packageFeedsPackages">
         <thead>
           <tr>
-            <th id="packageFeedsPackagesHeaderStatus" title="Status">S</th>
-            <th id="packageFeedsPackagesHeaderPackage">Package</th>
-            <th id="packageFeedsPackagesHeaderSubdirectories" title="Subdirectories">D</th>
-            <th id="packageFeedsPackagesHeaderVCS" title="(Distributed) version control system">V</th>
-            <th id="packageFeedsPackagesHeaderSection">Section</th>
-            <th id="packageFeedsPackagesHeaderDownstream">Downstream</th>
-            <th id="packageFeedsPackagesHeaderUptream">Upstream</th>
-            <th id="packageFeedsPackagesHeaderMaintainer">Maintainer</th>
-            <th id="packageFeedsPackagesHeaderTickets" title="Tickets">T</th>
-            <th id="packageFeedsPackagesHeaderPatchwork" title="Patchwork">P</th>
-            <th id="packageFeedsPackagesHeaderCVE"><abbr title="Common Vulnerabilities and Exposures">CVE</abbr></th>
-            <th id="packageFeedsPackagesHeaderUscan">Uscan warnings</th>
+            <th scope="col" data-sort="status" id="packageFeedsPackagesHeaderStatus" title="Status">S</th>
+            <th scope="col" id="packageFeedsPackagesHeaderPackage">Package</th>
+            <th scope="col" id="packageFeedsPackagesHeaderSubdirectories" title="Subdirectories">D</th>
+            <th scope="col" id="packageFeedsPackagesHeaderVCS" title="(Distributed) version control system">V</th>
+            <th scope="col" id="packageFeedsPackagesHeaderSection">Section</th>
+            <th scope="col" id="packageFeedsPackagesHeaderDownstream">Downstream</th>
+            <th scope="col" id="packageFeedsPackagesHeaderUpstream">Upstream</th>
+            <th scope="col" id="packageFeedsPackagesHeaderMaintainer">Maintainer</th>
+            <th scope="col" data-sort="none" id="packageFeedsPackagesHeaderTickets" title="Tickets">T</th>
+            <th scope="col" data-sort="none" id="packageFeedsPackagesHeaderPatchwork" title="Patchwork">P</th>
+            <th scope="col" id="packageFeedsPackagesHeaderCVE"><abbr title="Common Vulnerabilities and Exposures">CVE</abbr></th>
+            <th scope="col" id="packageFeedsPackagesHeaderUscan">Uscan warnings</th>
           </tr>
         </thead>
         <tbody>
@@ -16999,23 +17004,25 @@ svn: E000110: Error running context: Connection timed out</td>
           </tr>
         </tbody>
       </table>
+      </div>
     </details>
-    <details open>
+    <details class="feed" open>
       <summary id="packageFeedsRouting"><a href="https://github.com/openwrt-routing/packages/tree/for-14.07">routing</a></summary>
-      <table id="packageFeedsRoutingTable">
+      <div class="table-wrap">
+        <table id="packageFeedsRoutingTable" aria-labelledby="packageFeedsRouting">
         <thead>
           <tr>
-            <th id="packageFeedsRoutingHeaderStatus" title="Status">S</th>
-            <th id="packageFeedsRoutingHeaderPackage">Package</th>
-            <th id="packageFeedsRoutingHeaderSubdirectories" title="Subdirectories">D</th>
-            <th id="packageFeedsRoutingHeaderVCS" title="(Distributed) version control system">V</th>
-            <th id="packageFeedsRoutingHeaderSection">Section</th>
-            <th id="packageFeedsRoutingHeaderDownstream">Downstream</th>
-            <th id="packageFeedsRoutingHeaderUptream">Upstream</th>
-            <th id="packageFeedsRoutingHeaderMaintainer">Maintainer</th>
-            <th id="packageFeedsRoutingHeaderTickets" title="Tickets">T</th>
-            <th id="packageFeedsRoutingHeaderPatchwork" title="Patchwork">P</th>
-            <th id="packageFeedsRoutingHeaderUscan">Uscan warnings</th>
+            <th scope="col" data-sort="status" id="packageFeedsRoutingHeaderStatus" title="Status">S</th>
+            <th scope="col" id="packageFeedsRoutingHeaderPackage">Package</th>
+            <th scope="col" id="packageFeedsRoutingHeaderSubdirectories" title="Subdirectories">D</th>
+            <th scope="col" id="packageFeedsRoutingHeaderVCS" title="(Distributed) version control system">V</th>
+            <th scope="col" id="packageFeedsRoutingHeaderSection">Section</th>
+            <th scope="col" id="packageFeedsRoutingHeaderDownstream">Downstream</th>
+            <th scope="col" id="packageFeedsRoutingHeaderUpstream">Upstream</th>
+            <th scope="col" id="packageFeedsRoutingHeaderMaintainer">Maintainer</th>
+            <th scope="col" data-sort="none" id="packageFeedsRoutingHeaderTickets" title="Tickets">T</th>
+            <th scope="col" data-sort="none" id="packageFeedsRoutingHeaderPatchwork" title="Patchwork">P</th>
+            <th scope="col" id="packageFeedsRoutingHeaderUscan">Uscan warnings</th>
           </tr>
         </thead>
         <tbody>
@@ -17386,24 +17393,26 @@ svn: E000110: Error running context: Connection timed out</td>
           </tr>
         </tbody>
       </table>
+      </div>
     </details>
-    <details open>
+    <details class="feed" open>
       <summary id="packageFeedsTelephony"><a href="https://github.com/openwrt/telephony/tree/for-14.07">telephony</a></summary>
-      <table id="packageFeedsTelephonyTable">
+      <div class="table-wrap">
+        <table id="packageFeedsTelephonyTable" aria-labelledby="packageFeedsTelephony">
         <thead>
           <tr>
-            <th id="packageFeedsTelephonyHeaderStatus" title="Status">S</th>
-            <th id="packageFeedsTelephonyHeaderPackage">Package</th>
-            <th id="packageFeedsTelephonyHeaderSubdirectories" title="Subdirectories">D</th>
-            <th id="packageFeedsTelephonyHeaderVCS" title="(Distributed) version control system">V</th>
-            <th id="packageFeedsTelephonyHeaderSection">Section</th>
-            <th id="packageFeedsTelephonyHeaderDownstream">Downstream</th>
-            <th id="packageFeedsTelephonyHeaderUptream">Upstream</th>
-            <th id="packageFeedsTelephonyHeaderMaintainer">Maintainer</th>
-            <th id="packageFeedsTelephonyHeaderTickets" title="Tickets">T</th>
-            <th id="packageFeedsTelephonyHeaderPatchwork" title="Patchwork">P</th>
-            <th id="packageFeedsTelephonyHeaderCVE"><abbr title="Common Vulnerabilities and Exposures">CVE</abbr></th>
-            <th id="packageFeedsTelephonyHeaderUscan">Uscan warnings</th>
+            <th scope="col" data-sort="status" id="packageFeedsTelephonyHeaderStatus" title="Status">S</th>
+            <th scope="col" id="packageFeedsTelephonyHeaderPackage">Package</th>
+            <th scope="col" id="packageFeedsTelephonyHeaderSubdirectories" title="Subdirectories">D</th>
+            <th scope="col" id="packageFeedsTelephonyHeaderVCS" title="(Distributed) version control system">V</th>
+            <th scope="col" id="packageFeedsTelephonyHeaderSection">Section</th>
+            <th scope="col" id="packageFeedsTelephonyHeaderDownstream">Downstream</th>
+            <th scope="col" id="packageFeedsTelephonyHeaderUpstream">Upstream</th>
+            <th scope="col" id="packageFeedsTelephonyHeaderMaintainer">Maintainer</th>
+            <th scope="col" data-sort="none" id="packageFeedsTelephonyHeaderTickets" title="Tickets">T</th>
+            <th scope="col" data-sort="none" id="packageFeedsTelephonyHeaderPatchwork" title="Patchwork">P</th>
+            <th scope="col" id="packageFeedsTelephonyHeaderCVE"><abbr title="Common Vulnerabilities and Exposures">CVE</abbr></th>
+            <th scope="col" id="packageFeedsTelephonyHeaderUscan">Uscan warnings</th>
           </tr>
         </thead>
         <tbody>
@@ -18020,20 +18029,22 @@ svn: E000110: Error running context: Connection timed out</td>
           </tr>
         </tbody>
       </table>
+      </div>
     </details>
-    <details open>
+    <details class="feed" open>
       <summary id="toolchain"><a href="https://dev.openwrt.org/browser/branches/barrier_breaker/toolchain">toolchain</a></summary>
-      <table id="toolchainTable">
+      <div class="table-wrap">
+        <table id="toolchainTable" aria-labelledby="toolchain">
         <thead>
           <tr>
-            <th id="toolchainHeaderStatus" title="Status">S</th>
-            <th id="toolchainHeaderPackage">Package</th>
-            <th id="toolchainHeaderSubdirectories" title="Subdirectories">D</th>
-            <th id="toolchainHeaderVCS" title="(Distributed) version control system">V</th>
-            <th id="toolchainHeaderDownstream">Downstream</th>
-            <th id="toolchainHeaderUptream">Upstream</th>
-            <th id="toolchainHeaderTickets" title="Tickets">T</th>
-            <th id="toolchainHeaderPatchwork" title="Patchwork">P</th>
+            <th scope="col" data-sort="status" id="toolchainHeaderStatus" title="Status">S</th>
+            <th scope="col" id="toolchainHeaderPackage">Package</th>
+            <th scope="col" id="toolchainHeaderSubdirectories" title="Subdirectories">D</th>
+            <th scope="col" id="toolchainHeaderVCS" title="(Distributed) version control system">V</th>
+            <th scope="col" id="toolchainHeaderDownstream">Downstream</th>
+            <th scope="col" id="toolchainHeaderUpstream">Upstream</th>
+            <th scope="col" data-sort="none" id="toolchainHeaderTickets" title="Tickets">T</th>
+            <th scope="col" data-sort="none" id="toolchainHeaderPatchwork" title="Patchwork">P</th>
           </tr>
         </thead>
         <tbody>
@@ -18139,21 +18150,23 @@ svn: E000110: Error running context: Connection timed out</td>
           </tr>
         </tbody>
       </table>
+      </div>
     </details>
-    <details open>
+    <details class="feed" open>
       <summary id="tools"><a href="https://dev.openwrt.org/browser/branches/barrier_breaker/tools">tools</a></summary>
-      <table id="toolsTable">
+      <div class="table-wrap">
+        <table id="toolsTable" aria-labelledby="tools">
         <thead>
           <tr>
-            <th id="toolsHeaderStatus" title="Status">S</th>
-            <th id="toolsHeaderPackage">Package</th>
-            <th id="toolsHeaderSubdirectories" title="Subdirectories">D</th>
-            <th id="toolsHeaderVCS" title="(Distributed) version control system">V</th>
-            <th id="toolsHeaderDownstream">Downstream</th>
-            <th id="toolsHeaderUptream">Upstream</th>
-            <th id="toolsHeaderTickets" title="Tickets">T</th>
-            <th id="toolsHeaderPatchwork" title="Patchwork">P</th>
-            <th id="toolsHeaderCVE"><abbr title="Common Vulnerabilities and Exposures">CVE</abbr></th>
+            <th scope="col" data-sort="status" id="toolsHeaderStatus" title="Status">S</th>
+            <th scope="col" id="toolsHeaderPackage">Package</th>
+            <th scope="col" id="toolsHeaderSubdirectories" title="Subdirectories">D</th>
+            <th scope="col" id="toolsHeaderVCS" title="(Distributed) version control system">V</th>
+            <th scope="col" id="toolsHeaderDownstream">Downstream</th>
+            <th scope="col" id="toolsHeaderUpstream">Upstream</th>
+            <th scope="col" data-sort="none" id="toolsHeaderTickets" title="Tickets">T</th>
+            <th scope="col" data-sort="none" id="toolsHeaderPatchwork" title="Patchwork">P</th>
+            <th scope="col" id="toolsHeaderCVE"><abbr title="Common Vulnerabilities and Exposures">CVE</abbr></th>
           </tr>
         </thead>
         <tbody>
@@ -18720,13 +18733,16 @@ svn: E000110: Error running context: Connection timed out</td>
           </tr>
         </tbody>
       </table>
+      </div>
     </details>
-    <footer>
-      Last update: Sun, 27 Sep 2015 18:34:04 UTC
-      <br>
-      Built using <a href="http://manpages.debian.net/cgi-bin/man.cgi?query=uscan">uscan</a> and <a href="http://cvechecker.sourceforge.net/">cvechecker</a> shell wrappers with "Silk" icons from <a href="http://www.famfamfam.com/lab/icons/silk/">famfamfam</a> and (distributed) version control system icons from <a href="http://bazaar.canonical.com/en/">Bazaar</a>, <a href="https://savannah.nongnu.org/projects/cvs">CVS</a>, <a href="http://darcs.net/">Darcs</a>, <a href="http://git-scm.com/">Git</a>, <a href="http://mercurial.selenic.com/">Mercurial</a> and <a href="https://subversion.apache.org/">Subversion</a>
-      <br>
-      Donate to <a href="http://www.amazon.com/gp/gc" title="stdowa{ at }gmail( dot )com">me</a> or <a href="https://dev.openwrt.org/wiki/SupportDonate">OpenWrt</a>
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <p class="updated">Last updated <time datetime="2015-09-27T18:34:04Z">Sun, 27 Sep 2015 18:34:04 UTC</time></p>
+        <p>Built using <a href="http://manpages.debian.net/cgi-bin/man.cgi?query=uscan">uscan</a> and <a href="http://cvechecker.sourceforge.net/">cvechecker</a> shell wrappers with "Silk" icons from <a href="http://www.famfamfam.com/lab/icons/silk/">famfamfam</a> and (distributed) version control system icons from <a href="http://bazaar.canonical.com/en/">Bazaar</a>, <a href="https://savannah.nongnu.org/projects/cvs">CVS</a>, <a href="http://darcs.net/">Darcs</a>, <a href="http://git-scm.com/">Git</a>, <a href="http://mercurial.selenic.com/">Mercurial</a> and <a href="https://subversion.apache.org/">Subversion</a></p>
+        <p>Donate to <a href="http://www.amazon.com/gp/gc" title="stdowa{ at }gmail( dot )com">me</a> or <a href="https://dev.openwrt.org/wiki/SupportDonate">OpenWrt</a></p>
+        <p class="back-to-top"><a href="#top">Back to top</a></p>
+      </div>
     </footer>
   </body>
 </html>
