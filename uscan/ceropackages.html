@@ -1,60 +1,97 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="en">
   <head>
-    <meta charset="UTF-8">
-    <title>CeroWrt/Upstream Versions</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#173433" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0c1211" media="(prefers-color-scheme: dark)">
+    <title>Cero packages upstream versions &middot; uscan</title>
+    <meta name="description" content="Package versions in Cero packages compared with their upstream releases, including maintenance status, known CVEs and uscan watch-file warnings.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/uscan.css">
-    <script src="js/gs_sortable.js"></script>
-    <script src="js/sort-ceropackages.js"></script>
-    <!--[if IE 9]>-->
-    <script src="js/uscan.js"></script>
-    <!--<![endif]-->
-    <script>
-      (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-      (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-      m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-      })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-      ga('create', 'UA-50381349-1', 'auto');
-      ga('send', 'pageview');
-    </script>
+    <script src="js/site.js" defer></script>
   </head>
-  <body>
-    <header>
-      <nav>
-        <h3>Projects:
-          <a href="lede.html"><abbr title="Linux Embedded Development Environment">LEDE</abbr></a>
-          <a href="index.html">OpenWrt</a>
-          <a href="index-cc.html">OpenWrt (<abbr title="Chaos Calmer">CC</abbr>)</a>
-          <a class="selected" href="ceropackages.html">Ceropackages</a>
-        </h3>
-      </nav>
-      <nav>
-        <h3>Feed(s):
-          <a href="#packageFeedsCeropackages">ceropackages</a>
-          <!--[if IE 9]>-->
-          <a id="packageFeedsCeropackagesStatusChartLink" href="#packageFeedsCeropackagesStatusChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <a id="packageFeedsCeropackagesMaintainerChartLink" href="#packageFeedsCeropackagesMaintainerChart"><img src="icons/chart_pie_link.png" width="16" height="16" alt="chart"></a>
-          <!--<![endif]-->
-        </h3>
-      </nav>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <div class="site-header__top">
+          <a class="site-title" href="index.html">
+            <span class="site-title__mark" aria-hidden="true">u</span>
+            <span class="site-title__text">
+              <span class="site-title__name">uscan</span>
+              <span class="site-title__sub">upstream version tracker</span>
+            </span>
+          </a>
+          <nav class="project-nav" aria-label="Projects">
+            <span class="nav-label">Projects</span>
+            <ul class="nav-list">
+              <li><a href="index.html">OpenWrt</a></li>
+              <li><a href="index-25.12.html">25.12</a></li>
+              <li><a href="index-24.10.html">24.10</a></li>
+              <li>
+                <details class="nav-more">
+                  <summary>All versions</summary>
+                  <ul class="nav-more__panel">
+                    <li><a href="index-23.05.html">OpenWrt 23.05</a></li>
+                    <li><a href="index-22.03.html">OpenWrt 22.03</a></li>
+                    <li><a href="index-21.02.html">OpenWrt 21.02</a></li>
+                    <li><a href="index-19.07.html">OpenWrt 19.07</a></li>
+                    <li><a href="index-18.06.html">OpenWrt 18.06</a></li>
+                    <li><a href="index-17.01.html">LEDE 17.01</a></li>
+                    <li><a href="index-aa.html">OpenWrt Attitude Adjustment (AA)</a></li>
+                    <li><a href="index-bb.html">OpenWrt Barrier Breaker (BB)</a></li>
+                    <li><a href="index-cc.html">OpenWrt Chaos Calmer (CC)</a></li>
+                    <li><a href="ceropackages.html" aria-current="page">Cero packages</a></li>
+                    <li><a href="qi-hardware.html">Qi Hardware</a></li>
+                    <li><a href="openwrt.html">OpenWrt 2017 snapshot</a></li>
+                  </ul>
+                </details>
+              </li>
+            </ul>
+          </nav>
+        </div>
+        <nav class="feed-nav" aria-label="Package feeds">
+          <span class="nav-label">Feeds</span>
+          <ul class="nav-list">
+            <li><a href="#packageFeedsCeropackages">ceropackages</a></li>
+          </ul>
+        </nav>
+      </div>
     </header>
-    <details open>
+    <main id="main">
+      <div class="page-intro">
+        <h1>Cero packages upstream versions</h1>
+        <p class="lede">Package versions in Cero packages compared with their upstream releases, including maintenance status, known CVEs and uscan watch-file warnings.</p>
+        <ul class="legend" aria-label="Package status legend">
+          <li><span class="legend__symbol" data-status="current" aria-hidden="true">&#10003;</span> Current</li>
+          <li><span class="legend__symbol" data-status="not-current" aria-hidden="true">&#10007;</span> Not current</li>
+          <li><span class="legend__symbol" data-status="indeterminable" aria-hidden="true">?</span> Indeterminable</li>
+          <li><span class="legend__symbol" data-status="no-watch" aria-hidden="true">!</span> No watch file</li>
+          <li><span class="legend__symbol" data-status="variable" aria-hidden="true">=</span> Variable</li>
+          <li><span class="legend__symbol" data-status="not-applicable" aria-hidden="true">&ndash;</span> Not applicable</li>
+        </ul>
+      </div>
+      <!-- Package rows are generated by uscan/search_vulns. -->
+    <details class="feed" open>
       <summary id="packageFeedsCeropackages"><a href="https://github.com/dtaht/ceropackages-3.10/tree/master">ceropackages</a></summary>
-      <table id="packageFeedsCeropackagesTable">
+      <div class="table-wrap">
+        <table id="packageFeedsCeropackagesTable" aria-labelledby="packageFeedsCeropackages">
         <thead>
           <tr>
-            <th id="packageFeedsCeropackagesHeaderStatus" title="Status">S</th>
-            <th id="packageFeedsCeropackagesHeaderPackage">Package</th>
-            <th id="packageFeedsCeropackagesHeaderSubdirectories" title="Subdirectories">D</th>
-            <th id="packageFeedsCeropackagesHeaderVCS" title="(Distributed) version control system">V</th>
-            <th id="packageFeedsCeropackagesHeaderSection">Section</th>
-            <th id="packageFeedsCeropackagesHeaderDownstream">Downstream</th>
-            <th id="packageFeedsCeropackagesHeaderUptream">Upstream</th>
-            <th id="packageFeedsCeropackagesHeaderMaintainer">Maintainer</th>
-            <th id="packageFeedsCeropackagesHeaderTickets" title="Tickets">T</th>
-            <th id="packageFeedsCeropackagesHeaderPatchwork" title="Patchwork">P</th>
-            <th id="packageFeedsCeropackagesHeaderCVE"><abbr title="Common Vulnerabilities and Exposures">CVE</abbr></th>
-            <th id="packageFeedsCeropackagesHeaderUscan">Uscan warnings</th>
+            <th scope="col" data-sort="status" id="packageFeedsCeropackagesHeaderStatus" title="Status">S</th>
+            <th scope="col" id="packageFeedsCeropackagesHeaderPackage">Package</th>
+            <th scope="col" id="packageFeedsCeropackagesHeaderSubdirectories" title="Subdirectories">D</th>
+            <th scope="col" id="packageFeedsCeropackagesHeaderVCS" title="(Distributed) version control system">V</th>
+            <th scope="col" id="packageFeedsCeropackagesHeaderSection">Section</th>
+            <th scope="col" id="packageFeedsCeropackagesHeaderDownstream">Downstream</th>
+            <th scope="col" id="packageFeedsCeropackagesHeaderUpstream">Upstream</th>
+            <th scope="col" id="packageFeedsCeropackagesHeaderMaintainer">Maintainer</th>
+            <th scope="col" data-sort="none" id="packageFeedsCeropackagesHeaderTickets" title="Tickets">T</th>
+            <th scope="col" data-sort="none" id="packageFeedsCeropackagesHeaderPatchwork" title="Patchwork">P</th>
+            <th scope="col" id="packageFeedsCeropackagesHeaderCVE"><abbr title="Common Vulnerabilities and Exposures">CVE</abbr></th>
+            <th scope="col" id="packageFeedsCeropackagesHeaderUscan">Uscan warnings</th>
           </tr>
         </thead>
         <tbody>
@@ -822,13 +859,16 @@
           </tr>
         </tbody>
       </table>
+      </div>
     </details>
-    <footer>
-      Last update: Sun, 17 Jul 2016 23:16:50 UTC
-      <br>
-      Built using <a href="http://manpages.debian.net/cgi-bin/man.cgi?query=uscan">uscan</a> and <a href="http://cvechecker.sourceforge.net/">cvechecker</a> shell wrappers with "Silk" icons from <a href="http://www.famfamfam.com/lab/icons/silk/">famfamfam</a> and (distributed) version control system icons from <a href="http://bazaar.canonical.com/en/">Bazaar</a>, <a href="https://savannah.nongnu.org/projects/cvs">CVS</a>, <a href="http://darcs.net/">Darcs</a>, <a href="http://git-scm.com/">Git</a>, <a href="http://mercurial.selenic.com/">Mercurial</a> and <a href="https://subversion.apache.org/">Subversion</a>
-      <br>
-      Donate to <a href="https://www.paypal.me/stdowa">me</a> or <a href="https://dev.openwrt.org/wiki/SupportDonate">OpenWrt</a> or <a href="http://www.teklibre.com/cerowrt/subscribe.html">CeroWrt</a>
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <p class="updated">Last updated <time datetime="2016-07-17T23:16:50Z">Sun, 17 Jul 2016 23:16:50 UTC</time></p>
+        <p>Built using <a href="http://manpages.debian.net/cgi-bin/man.cgi?query=uscan">uscan</a> and <a href="http://cvechecker.sourceforge.net/">cvechecker</a> shell wrappers with "Silk" icons from <a href="http://www.famfamfam.com/lab/icons/silk/">famfamfam</a> and (distributed) version control system icons from <a href="http://bazaar.canonical.com/en/">Bazaar</a>, <a href="https://savannah.nongnu.org/projects/cvs">CVS</a>, <a href="http://darcs.net/">Darcs</a>, <a href="http://git-scm.com/">Git</a>, <a href="http://mercurial.selenic.com/">Mercurial</a> and <a href="https://subversion.apache.org/">Subversion</a></p>
+        <p>Donate to <a href="https://www.paypal.me/stdowa">me</a> or <a href="https://dev.openwrt.org/wiki/SupportDonate">OpenWrt</a> or <a href="http://www.teklibre.com/cerowrt/subscribe.html">CeroWrt</a></p>
+        <p class="back-to-top"><a href="#top">Back to top</a></p>
+      </div>
     </footer>
   </body>
 </html>

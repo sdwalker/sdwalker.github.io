@@ -1,0 +1,81 @@
+{
+  "projects": [
+    { "href": "index.html", "short": "OpenWrt", "label": "OpenWrt", "primary": true },
+    { "href": "index-25.12.html", "short": "25.12", "label": "OpenWrt 25.12", "primary": true },
+    { "href": "index-24.10.html", "short": "24.10", "label": "OpenWrt 24.10", "primary": true },
+    { "href": "index-23.05.html", "short": "23.05", "label": "OpenWrt 23.05", "primary": false },
+    { "href": "index-22.03.html", "short": "22.03", "label": "OpenWrt 22.03", "primary": false },
+    { "href": "index-21.02.html", "short": "21.02", "label": "OpenWrt 21.02", "primary": false },
+    { "href": "index-19.07.html", "short": "19.07", "label": "OpenWrt 19.07", "primary": false },
+    { "href": "index-18.06.html", "short": "18.06", "label": "OpenWrt 18.06", "primary": false },
+    { "href": "index-17.01.html", "short": "LEDE 17.01", "label": "LEDE 17.01", "primary": false },
+    { "href": "index-aa.html", "short": "AA", "label": "OpenWrt Attitude Adjustment (AA)", "primary": false },
+    { "href": "index-bb.html", "short": "BB", "label": "OpenWrt Barrier Breaker (BB)", "primary": false },
+    { "href": "index-cc.html", "short": "CC", "label": "OpenWrt Chaos Calmer (CC)", "primary": false },
+    { "href": "ceropackages.html", "short": "Cero", "label": "Cero packages", "primary": false },
+    { "href": "qi-hardware.html", "short": "Qi Hardware", "label": "Qi Hardware", "primary": false },
+    { "href": "openwrt.html", "short": "2017 snapshot", "label": "OpenWrt 2017 snapshot", "primary": false }
+  ],
+  "pages": {
+    "index.html": {
+      "heading": "OpenWrt upstream versions",
+      "subject": "OpenWrt"
+    },
+    "index-25.12.html": {
+      "heading": "OpenWrt 25.12 upstream versions",
+      "subject": "OpenWrt 25.12"
+    },
+    "index-24.10.html": {
+      "heading": "OpenWrt 24.10 upstream versions",
+      "subject": "OpenWrt 24.10"
+    },
+    "index-23.05.html": {
+      "heading": "OpenWrt 23.05 upstream versions",
+      "subject": "OpenWrt 23.05"
+    },
+    "index-22.03.html": {
+      "heading": "OpenWrt 22.03 upstream versions",
+      "subject": "OpenWrt 22.03"
+    },
+    "index-21.02.html": {
+      "heading": "OpenWrt 21.02 upstream versions",
+      "subject": "OpenWrt 21.02"
+    },
+    "index-19.07.html": {
+      "heading": "OpenWrt 19.07 upstream versions",
+      "subject": "OpenWrt 19.07"
+    },
+    "index-18.06.html": {
+      "heading": "OpenWrt 18.06 upstream versions",
+      "subject": "OpenWrt 18.06"
+    },
+    "index-17.01.html": {
+      "heading": "LEDE 17.01 upstream versions",
+      "subject": "LEDE 17.01"
+    },
+    "index-aa.html": {
+      "heading": "OpenWrt Attitude Adjustment upstream versions",
+      "subject": "OpenWrt Attitude Adjustment (AA)"
+    },
+    "index-bb.html": {
+      "heading": "OpenWrt Barrier Breaker upstream versions",
+      "subject": "OpenWrt Barrier Breaker (BB)"
+    },
+    "index-cc.html": {
+      "heading": "OpenWrt Chaos Calmer upstream versions",
+      "subject": "OpenWrt Chaos Calmer (CC)"
+    },
+    "ceropackages.html": {
+      "heading": "Cero packages upstream versions",
+      "subject": "Cero packages"
+    },
+    "qi-hardware.html": {
+      "heading": "Qi Hardware upstream versions",
+      "subject": "Qi Hardware"
+    },
+    "openwrt.html": {
+      "heading": "OpenWrt upstream versions (2017 snapshot)",
+      "subject": "OpenWrt (2017 snapshot)"
+    }
+  }
+}
